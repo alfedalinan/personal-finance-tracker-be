@@ -83,17 +83,21 @@ The backend implements a robust multi-tenant isolation pattern powered by `Tenan
 ### Prerequisites
 - [.NET 10 SDK](https://dotnet.microsoft.com/) installed on your machine.
 
-### Running the Application
-1. Clone the repository and navigate to the project directory:
+### Running with Docker & Docker Compose
+1. Ensure [Docker](https://www.docker.com/) and Docker Compose are installed.
+2. Copy `.env.example` to `.env` (optional, defaults to port `5088`):
    ```bash
-   cd personal-finance-tracker-be
+   cp .env.example .env
    ```
-2. Restore dependencies and run the application:
+3. Build and run containers in detached mode:
    ```bash
-   dotnet restore
-   dotnet run --project PersonalFinanceTracker/PersonalFinanceTracker.csproj
+   docker compose up --build -d
    ```
-3. The API will start (typically on `http://localhost:5088` or `https://localhost:7215`).
+4. The API will be available at `http://localhost:5088`. SQLite data is stored persistently in the `sqlite-data` named volume.
+5. To stop the containers:
+   ```bash
+   docker compose down
+   ```
 
 ---
 
